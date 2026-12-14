@@ -1,5 +1,5 @@
+
 import { ClariaText } from '../components/ClariaText'
-import { Badge } from '../components/Badge'
 import { Container } from '../components/Container'
 import { FadeIn } from '../components/FadeIn'
 
@@ -9,17 +9,15 @@ import appStoreBadge from '../assets/Download_on_the_App_Store_Badge_ES_RGB_blk_
 const APP_STORE_URL =
   'https://apps.apple.com/co/app/claria-beneficios/id6796450134'
 
+const PLAY_STORE_URL =
+  'https://play.google.com/store/apps/details?id=com.claria.clariamobile'
+
 export function HeroSection() {
   return (
     <section className="relative bg-background">
       <Container className="relative pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,45%)] lg:gap-10 xl:gap-14">
           <div className="relative z-[2] text-center lg:text-left">
-            <FadeIn immediate>
-              <Badge className="mb-6 lg:mb-8">
-                Ya disponible en iOS
-              </Badge>
-            </FadeIn>
 
             <FadeIn delay={0.05} immediate>
               <h1 className="heading-display text-[2rem] leading-[1.1] sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.75rem]">
@@ -41,24 +39,51 @@ export function HeroSection() {
             </FadeIn>
 
             <FadeIn delay={0.15} immediate>
-              <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
+              <div className="mt-8 flex flex-row flex-wrap items-center justify-center gap-3 lg:justify-start">
+
+                {/* App Store */}
                 <a
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Descargar Claria en el App Store"
+                  aria-label="Descargar Claria en App Store"
                   className="inline-block transition-transform duration-200 hover:scale-[1.03]"
                 >
                   <img
                     src={appStoreBadge}
-                    alt="Descargar en el App Store"
+                    alt="Descargar en App Store"
                     className="h-[52px] w-auto"
                   />
                 </a>
 
-                <p className="text-sm font-medium text-muted-foreground">
-                  Comparador inteligente ya disponible · Android próximamente
-                </p>
+                {/* Google Play */}
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Descargar Claria en Google Play"
+                  className="inline-flex h-[52px] items-center gap-2 rounded-lg bg-[#111111] px-4 text-white transition-transform duration-200 hover:scale-[1.03]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-7 w-7"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M3.5 2.5c-.3.3-.5.8-.5 1.4v16.2c0 .6.2 1.1.5 1.4l9.1-9.5L3.5 2.5z" />
+                    <path d="m13.5 13.1-2.4 2.5 7.4 4.3c.8.5 1.5.4 2-.1l-7-6.7z" />
+                    <path d="m13.5 10.9 7-6.7c-.5-.5-1.2-.6-2-.1l-7.4 4.3 2.4 2.5z" />
+                  </svg>
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-[10px] font-normal">
+                      DESCÁRGALA EN
+                    </span>
+                    <span className="text-base font-semibold">
+                      Google Play
+                    </span>
+                  </span>
+                </a>
+
               </div>
             </FadeIn>
           </div>
