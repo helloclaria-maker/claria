@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Descargar Claria</title>
+  <meta name="description" content="Descarga Claria y descubre los beneficios que ya tienes." />
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #17152b;
+      text-align: center;
+    }
+
+    .container { max-width: 440px; width: 100%; }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #68677a;
+      font-size: 17px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: block;
+      padding: 17px;
+      margin: 14px 0;
+      border-radius: 12px;
+      background: #5425ed;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .secondary {
+      background: #111;
+    }
+
+    .logo {
+      color: #5425ed;
+      font-size: 38px;
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    #fallback { display: none; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">Claria</div>
+
+    <h1>Descubre los beneficios que ya pagas.</h1>
+
+    <p>
+      Descubre, organiza y aprovecha los beneficios
+      de tus tarjetas, seguros, membresías y suscripciones.
+    </p>
+
+    <div id="fallback">
+      <p>Selecciona tu tienda para descargar Claria:</p>
+
+      <a class="button" href="https://apps.apple.com/co/app/claria-beneficios/id6796450134">
+        Descargar en App Store
+      </a>
+
+      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.claria.clariamobile">
+        Descargar en Google Play
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const ua = navigator.userAgent || "";
+    const platform = navigator.userAgentData?.platform || navigator.platform || "";
+
+    const isIOS =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    const isAndroid = /Android/i.test(ua);
+
+    const params = window.location.search;
+
+    const appStore =
+      "https://apps.apple.com/co/app/claria-beneficios/id6796450134";
+
+    const playStore =
+      "https://play.google.com/store/apps/details?id=com.claria.clariamobile";
+
+    if (isIOS) {
+      window.location.replace(appStore + params);
+    } else if (isAndroid) {
+      window.location.replace(playStore + params);
+    } else {
+      document.getElementById("fallback").style.display = "block";
+    }
+  </script>
+</body>
+</html>
