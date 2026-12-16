@@ -8,6 +8,21 @@
   <title>Descargar Claria</title>
   <meta name="description" content="Descarga Claria y descubre los beneficios que ya tienes." />
 
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3478327042349555');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {content_name: 'descargar'});
+  </script>
+
   <style>
     * { box-sizing: border-box; }
 
@@ -65,6 +80,10 @@
 </head>
 
 <body>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=3478327042349555&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <main class="container">
     <div class="logo">Claria</div>
 
@@ -78,11 +97,11 @@
     <div id="fallback">
       <p>Selecciona tu tienda para descargar Claria:</p>
 
-      <a class="button" href="https://apps.apple.com/co/app/claria-beneficios/id6796450134">
+      <a class="button" data-store="ios" href="https://apps.apple.com/co/app/claria-beneficios/id6796450134">
         Descargar en App Store
       </a>
 
-      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.claria.clariamobile">
+      <a class="button secondary" data-store="android" href="https://play.google.com/store/apps/details?id=com.claria.clariamobile">
         Descargar en Google Play
       </a>
     </div>
@@ -106,10 +125,76 @@
     const playStore =
       "https://play.google.com/store/apps/details?id=com.claria.clariamobile";
 
+    function goTo(url, replace) {
+      if (replace) window.location.replace(url);
+      else window.location.assign(url);
+    }
+
+    // If the pixel stub is missing, navigate immediately so a blocked
+    // script cannot trap the visitor. Otherwise send the events first and
+    // wait briefly so the beacon can leave. eventCallback navigates sooner
+    // when this pixel build supports it; the timeout covers the rest.
+    function trackStoreIntent(store, url, replace) {
+      if (typeof fbq !== "function") {
+        goTo(url, replace);
+        return;
+      }
+
+      let left = false;
+      const leave = () => {
+        if (left) return;
+        left = true;
+        goTo(url, replace);
+      };
+
+      const timer = window.setTimeout(leave, 800);
+
+      try {
+        const customEvent = store === "ios" ? "AppStoreClick" : "PlayStoreClick";
+        fbq("trackCustom", customEvent, { platform: store });
+        fbq(
+          "track",
+          "Lead",
+          {
+            content_name: "app_download_click",
+            content_category: store,
+          },
+          {
+            eventCallback: () => {
+              window.clearTimeout(timer);
+              leave();
+            },
+          }
+        );
+      } catch (error) {
+        window.clearTimeout(timer);
+        leave();
+      }
+    }
+
+    const appStoreLink = document.querySelector("[data-store='ios']");
+    const playStoreLink = document.querySelector("[data-store='android']");
+
+    if (appStoreLink) {
+      appStoreLink.addEventListener("click", (event) => {
+        if (typeof fbq !== "function") return;
+        event.preventDefault();
+        trackStoreIntent("ios", appStoreLink.href, false);
+      });
+    }
+
+    if (playStoreLink) {
+      playStoreLink.addEventListener("click", (event) => {
+        if (typeof fbq !== "function") return;
+        event.preventDefault();
+        trackStoreIntent("android", playStoreLink.href, false);
+      });
+    }
+
     if (isIOS) {
-      window.location.replace(appStore + params);
+      trackStoreIntent("ios", appStore + params, true);
     } else if (isAndroid) {
-      window.location.replace(playStore + params);
+      trackStoreIntent("android", playStore + params, true);
     } else {
       document.getElementById("fallback").style.display = "block";
     }
